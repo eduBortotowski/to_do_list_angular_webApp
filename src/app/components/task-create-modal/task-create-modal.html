@@ -1,0 +1,69 @@
+<div
+  class="task-create-backdrop"
+  role="presentation"
+  (click)="onBackdropClick($event)"
+>
+  <div
+    class="task-create-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="task-create-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="task-create-modal__header">
+      <div>
+        <p class="task-create-modal__eyebrow">New task</p>
+        <h2 id="task-create-title" class="task-create-modal__heading">Add task</h2>
+      </div>
+
+      <button
+        type="button"
+        class="task-create-modal__close"
+        aria-label="Close new task form"
+        (click)="close()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <form class="task-create-modal__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="task-create-modal__field">
+        <label class="task-create-modal__label" for="task-title">Title</label>
+        <input
+          id="task-title"
+          class="task-create-modal__input"
+          type="text"
+          formControlName="title"
+          maxlength="120"
+          placeholder="e.g. Review sprint backlog"
+          autocomplete="off"
+          [attr.aria-invalid]="titleInvalid"
+        />
+        @if (titleInvalid) {
+          <p class="task-create-modal__error">Please enter a title for the task.</p>
+        }
+      </div>
+
+      <div class="task-create-modal__field">
+        <label class="task-create-modal__label" for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          class="task-create-modal__textarea"
+          formControlName="description"
+          maxlength="2000"
+          rows="7"
+          placeholder="Describe the task details..."
+        ></textarea>
+      </div>
+
+      <footer class="task-create-modal__actions">
+        <button type="button" class="task-create-modal__button task-create-modal__button--ghost" (click)="close()">
+          Cancel
+        </button>
+        <button type="submit" class="task-create-modal__button task-create-modal__button--primary">
+          Save
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>

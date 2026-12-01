@@ -1,0 +1,27 @@
+<header class="dashboard-header">
+  <div class="dashboard-header__brand">
+    <p class="dashboard-header__eyebrow">Dashboard</p>
+    <h1 class="dashboard-header__title">My Daily Tasks</h1>
+  </div>
+
+  <div class="dashboard-header__time">
+    <span class="dashboard-header__time-label">Now</span>
+    <time class="dashboard-header__time-full">
+      {{ real_time() | date:"MMM dd, yyyy 'at' hh:mm a" }}
+    </time>
+    <time class="dashboard-header__time-short">
+      {{ real_time() | date:"MM/dd · HH:mm" }}
+    </time>
+  </div>
+
+  <div class="dashboard-header__actions">
+    <button
+      type="button"
+      class="dashboard-header__add"
+      (click)="onAddTask()"
+    >
+      <span class="dashboard-header__add-icon" aria-hidden="true">+</span>
+      <span class="dashboard-header__add-label">Add task</span>
+    </button>
+  </div>
+</header>

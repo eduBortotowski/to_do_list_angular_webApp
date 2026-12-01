@@ -1,0 +1,77 @@
+<section class="kanban">
+  <p class="kanban-hint" aria-hidden="true">Swipe to browse columns</p>
+
+  <div class="kanban-board" role="list">
+    @for (column of columns; track column.status) {
+      <div class="kanban-board__lane" role="listitem">
+        <div
+          [class]="
+            'kanban-column kanban-column--' +
+            column.modifier +
+            (dropTargetStatus() === column.status ? ' kanban-column--drop-target' : '')
+          "
+        >
+          <div class="kanban-column__header">
+            <div class="kanban-column__heading">
+              <span class="kanban-column__dot" aria-hidden="true"></span>
+              <h2 class="kanban-column__title">{{ column.title }}</h2>
+            </div>
+            <span
+              class="kanban-column__count"
+              [attr.aria-label]="countByStatus(column.status) + ' tasks'"
+            >
+              {{ countByStatus(column.status) }}
+            </span>
+          </div>
+
+          <div
+            class="kanban-column__body"
+            [class.kanban-column__body--drop-target]="dropTargetStatus() === column.status"
+            (dragover)="onDragOver($event, column.status)"
+            (dragleave)="onDragLeave($event, column.status)"
+            (drop)="onDrop($event, column.status)"
+          >
+            @for (task of tasksByStatus()[column.status]; track task.id) {
+              <div
+                class="kanban-task"
+                draggable="true"
+                role="button"
+                tabindex="0"
+                [class.kanban-task--dragging]="draggingTaskId() === task.id"
+                [attr.aria-grabbed]="draggingTaskId() === task.id"
+                [attr.aria-label]="'Open details for ' + task.title"
+                (dragstart)="onDragStart($event, task.id)"
+                (dragend)="onDragEnd()"
+                (click)="openTaskDetails(task.id)"
+                (keydown.enter)="openTaskDetails(task.id)"
+                (keydown.space)="$event.preventDefault(); openTaskDetails(task.id)"
+              >
+                <app-tasks
+                  [title]="task.title"
+                  [description]="task.description"
+                  [priority]="task.priority"
+                  [status]="task.status"
+                  [timeLabel]="task.timeLabel"
+                />
+              </div>
+            } @empty {
+              <p class="kanban-column__empty">No tasks in this status</p>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (selectedTask(); as task) {
+  <app-task-detail-modal
+    [task]="task"
+    (closed)="closeTaskDetails()"
+    (statusChange)="onTaskStatusChange($event)"
+  />
+}
+
+@if (isCreateModalOpen()) {
+  <app-task-create-modal (closed)="closeCreateModal()" (saved)="createTask($event)" />
+}

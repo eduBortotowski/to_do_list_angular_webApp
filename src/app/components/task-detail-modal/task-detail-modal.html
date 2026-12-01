@@ -1,0 +1,88 @@
+<div
+  class="task-modal-backdrop"
+  role="presentation"
+  (click)="onBackdropClick($event)"
+>
+  <div
+    class="task-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'task-modal-title-' + task().id"
+    [attr.data-status]="task().status"
+    [attr.data-priority]="task().priority"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="task-modal__header">
+      <div class="task-modal__meta">
+        <span class="task-modal__priority">
+          <span class="task-modal__priority-dot" aria-hidden="true"></span>
+          {{ priorityLabel[task().priority] }}
+        </span>
+
+        <span class="task-modal__status">
+          <span class="task-modal__status-icon" aria-hidden="true"></span>
+          {{ statusLabel[task().status] }}
+        </span>
+
+        @if (task().timeLabel) {
+          <time class="task-modal__time">{{ task().timeLabel }}</time>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="task-modal__close"
+        aria-label="Close task details"
+        (click)="close()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="task-modal__body">
+      <p class="task-modal__eyebrow">Task details</p>
+      <h2
+        class="task-modal__title"
+        [id]="'task-modal-title-' + task().id"
+        [class.task-modal__title--finished]="task().status === 'finished'"
+      >
+        {{ task().title }}
+      </h2>
+
+      <section class="task-modal__section task-modal__section--status">
+        <h3 class="task-modal__section-title" id="task-status-label">Status</h3>
+        <div
+          class="task-modal__status-options"
+          role="radiogroup"
+          aria-labelledby="task-status-label"
+        >
+          @for (status of statusOptions; track status) {
+            <button
+              type="button"
+              class="task-modal__status-option"
+              [attr.data-status]="status"
+              [class.task-modal__status-option--active]="task().status === status"
+              role="radio"
+              [attr.aria-checked]="task().status === status"
+              (click)="onStatusSelect(status)"
+            >
+              <span class="task-modal__status-option-icon" aria-hidden="true"></span>
+              {{ statusLabel[status] }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="task-modal__section">
+        <h3 class="task-modal__section-title">Description</h3>
+        @if (task().description) {
+          <p class="task-modal__description">{{ task().description }}</p>
+        } @else {
+          <p class="task-modal__description task-modal__description--empty">
+            No description registered for this task.
+          </p>
+        }
+      </section>
+    </div>
+  </div>
+</div>

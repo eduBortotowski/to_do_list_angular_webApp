@@ -1,0 +1,415 @@
+:host {
+  display: contents;
+}
+
+.task-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding:
+    calc(1rem + var(--safe-top))
+    calc(1rem + var(--safe-right))
+    calc(1rem + var(--safe-bottom))
+    calc(1rem + var(--safe-left));
+  background: color-mix(in srgb, #0f172a 48%, transparent);
+  backdrop-filter: blur(4px);
+  animation: task-modal-fade-in 160ms ease;
+}
+
+.task-modal {
+  --priority-accent: var(--priority-medium);
+  --status-accent: var(--status-pending);
+
+  width: min(100%, 640px);
+  max-height: min(86vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--status-accent);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--status-accent) 12%, transparent);
+  animation: task-modal-rise-in 180ms ease;
+}
+
+.task-modal[data-priority="low"] {
+  --priority-accent: var(--priority-low);
+}
+
+.task-modal[data-priority="medium"] {
+  --priority-accent: var(--priority-medium);
+}
+
+.task-modal[data-priority="high"] {
+  --priority-accent: var(--priority-high);
+}
+
+.task-modal[data-status="pending"] {
+  --status-accent: var(--status-pending);
+}
+
+.task-modal[data-status="executing"] {
+  --status-accent: var(--status-executing);
+}
+
+.task-modal[data-status="finished"] {
+  --status-accent: var(--status-finished);
+}
+
+.task-modal__header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem 0.85rem;
+  border-bottom: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--surface-muted) 70%, var(--surface));
+}
+
+.task-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.task-modal__priority,
+.task-modal__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.task-modal__priority {
+  color: color-mix(in srgb, var(--priority-accent) 75%, var(--text-secondary));
+}
+
+.task-modal__priority-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--priority-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--priority-accent) 16%, transparent);
+}
+
+.task-modal__status {
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  color: var(--status-accent);
+  background: color-mix(in srgb, var(--status-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--status-accent) 22%, transparent);
+}
+
+.task-modal__status-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--status-accent);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.task-modal[data-status="pending"] .task-modal__status-icon {
+  background: transparent;
+  border: 1.5px solid var(--status-accent);
+}
+
+.task-modal[data-status="executing"] .task-modal__status-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0.16rem 0.18rem 0.16rem 0.22rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.task-modal[data-status="finished"] .task-modal__status-icon::after {
+  content: "";
+  position: absolute;
+  top: 0.12rem;
+  left: 0.22rem;
+  width: 0.18rem;
+  height: 0.32rem;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.task-modal__time {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.task-modal__close {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.task-modal__close:hover {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+  background: var(--surface-muted);
+}
+
+.task-modal__body {
+  padding: 1.25rem 1.35rem 1.5rem;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.task-modal__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.task-modal__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.task-modal__title--finished {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--status-finished) 45%, transparent);
+  color: color-mix(in srgb, var(--text-primary) 72%, var(--text-secondary));
+}
+
+.task-modal__section {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-muted) 55%, var(--surface));
+}
+
+.task-modal__section--status {
+  margin-bottom: 0.85rem;
+}
+
+.task-modal__section-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.task-modal__status-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.task-modal__status-option {
+  --option-accent: var(--status-pending);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--touch-min);
+  padding: 0.55rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--option-accent) 24%, var(--border-soft));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: color-mix(in srgb, var(--option-accent) 78%, var(--text-secondary));
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.task-modal__status-option[data-status="pending"] {
+  --option-accent: var(--status-pending);
+}
+
+.task-modal__status-option[data-status="executing"] {
+  --option-accent: var(--status-executing);
+}
+
+.task-modal__status-option[data-status="finished"] {
+  --option-accent: var(--status-finished);
+}
+
+.task-modal__status-option-icon {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--option-accent);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.task-modal__status-option[data-status="pending"] .task-modal__status-option-icon {
+  background: transparent;
+  border: 1.5px solid var(--option-accent);
+}
+
+.task-modal__status-option[data-status="executing"] .task-modal__status-option-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0.14rem 0.16rem 0.14rem 0.2rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.task-modal__status-option[data-status="finished"] .task-modal__status-option-icon::after {
+  content: "";
+  position: absolute;
+  top: 0.1rem;
+  left: 0.18rem;
+  width: 0.16rem;
+  height: 0.28rem;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.task-modal__status-option--active {
+  color: var(--option-accent);
+  background: color-mix(in srgb, var(--option-accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--option-accent) 42%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--option-accent) 16%, transparent);
+}
+
+.task-modal__status-option:hover {
+  border-color: color-mix(in srgb, var(--option-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--option-accent) 10%, var(--surface));
+}
+
+.task-modal__status-option--active[data-status="executing"] .task-modal__status-option-icon,
+.task-modal__status-option--active[data-status="finished"] .task-modal__status-option-icon {
+  background: var(--option-accent);
+}
+
+.task-modal__description {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-modal__description--empty {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+@keyframes task-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes task-modal-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .task-modal-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  .task-modal {
+    width: 100%;
+    max-height: min(92dvh, 100%);
+    border-radius: 1.25rem 1.25rem 0 0;
+    border-left-width: 0;
+    border-top: 3px solid var(--status-accent);
+    padding-bottom: var(--safe-bottom);
+    animation: task-modal-sheet-in 220ms ease;
+  }
+
+  .task-modal__header {
+    padding-top: 1.15rem;
+  }
+
+  .task-modal__header::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 0.28rem;
+    border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--text-primary) 16%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .task-modal__body {
+    padding: 1.1rem 1.1rem calc(1.25rem + var(--safe-bottom));
+  }
+
+  .task-modal__status-options {
+    grid-template-columns: 1fr;
+  }
+
+  .task-modal__status-option {
+    justify-content: flex-start;
+    padding-inline: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .task-modal__status-option:hover {
+    transform: none;
+  }
+}
+
+@keyframes task-modal-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

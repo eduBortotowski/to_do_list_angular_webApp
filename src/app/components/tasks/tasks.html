@@ -1,0 +1,31 @@
+<article
+  class="task-card"
+  [attr.data-priority]="priority()"
+  [attr.data-status]="status()"
+  [class.task-card--finished]="isFinished()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <header class="task-card__header">
+    <span class="task-card__priority">
+      <span class="task-card__priority-dot" aria-hidden="true"></span>
+      {{ priorityLabel[priority()] }}
+    </span>
+
+    <span class="task-card__status">
+      <span class="task-card__status-icon" aria-hidden="true"></span>
+      {{ statusLabel[status()] }}
+    </span>
+  </header>
+
+  <h3 class="task-card__title">{{ title() }}</h3>
+
+  @if (description()) {
+    <p class="task-card__description">{{ description() }}</p>
+  }
+
+  @if (timeLabel()) {
+    <footer class="task-card__footer">
+      <time class="task-card__time">{{ timeLabel() }}</time>
+    </footer>
+  }
+</article>
