@@ -1,59 +1,100 @@
-# TodoListAngular
+[ANGULAR_BADGE]: https://img.shields.io/badge/Angular-22-red?style=for-the-badge&logo=angular&logoColor=white
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+<h1 align="center" style="font-weight: bold;">My Daily Tasks 💻</h1>
 
-## Development server
+![angular][ANGULAR_BADGE]
 
-To start a local development server, run:
+<details open="open">
+<summary>Sumário</summary>
 
-```bash
-ng serve
-```
+- [🚀 Getting started](#started)
+  - [Prerequisites](#prerequisites)
+  - [Cloning](#cloning)
+  - [Starting](#starting)
+- [📍 Features](#features)
+  - [Kanban Board](#kanban-board)
+  - [Create Task](#create-task)
+  - [Task Details](#task-details)
+- [🤝 Collaborators](#colab)
+- [📫 Contribute](#contribute)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+</details>
 
-## Code scaffolding
+<h2 id="started">🚀 Getting started</h2>
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+How to run the project locally.
 
-```bash
-ng generate component component-name
-```
+<h3 id="prerequisites">Prerequisites</h3>
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Package | Verion | In Project |
+|---|---|---|
+| Angular | 22.3.0 | Framework Frontend; Components, Signals, DI e `ng serve` |
+| Bootstrap | 6.0.0-alpha.2 | Styles and layout interface |
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+<h3 id="cloning">Cloning</h3>
 
 ```bash
-ng test
+git clone https://github.com/eduBortotowski/to_do_list_angular_webApp.git
+cd to_do_list_angular_webApp
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+<h3 id="starting">Starting</h3>
 
 ```bash
-ng e2e
+npm install
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+URL running: `http://127.0.0.1:4200/`.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+<h2 id="features">📍 Features</h2>
+
+| Feature | Description |
+|---|---|
+| <kbd>Kanban Board</kbd> | Columns Pending, Executing e Finished — [details](#kanban-board) |
+| <kbd>Create Task</kbd> | Modal for create new task — [details](#create-task) |
+| <kbd>Task Details</kbd> | Modal with details and status change — [details](#task-details) |
+
+## <h3 id="kanban-board">Kanban Board</h3>
+
+<img src="./public/print1.png" width="100%">
+
+A board with three status columns. Tasks can be moved via drag-and-drop and are persisted in `localStorage` (`my-daily-tasks.tasks.v1`).
+
+## <h3 id="create-task">Create Task</h3>
+
+<img src="./public/print2.png" width="100%">
+
+Opens the creation modal (button in the header). Fields: `title` (required, up to 120 characters) and `description` (optional, up to 2000 characters). New tasks are set to `pending` with a priority of `medium`.
+
+<h3 id="task-details">Task Details</h3>
+
+<img src="./public/print3.png" width="100%">
+
+When you click on a task, the modal displays the title, description, priority, and time, and allows you to change the status between `pending`, `executing`, and `finished`.
+
+**STATUS CHANGE**
+
+<img src="./public/print4.png" width="100%">
+<img src="./public/print5.png" width="100%">
+<img src="./public/print6.png" width="100%">
+
+<h2 id="colab">🤝 Collaborators</h2>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/eduBortotowski" title="Perfil de Eduardo Bortowski de Sousa no GitHub">
+        <img src="https://github.com/eduBortotowski.png" width="100" alt="Foto de Eduardo Bortowski de Sousa no GitHub"/><br>
+        <sub>
+          <b>Eduardo Bortowski de Sousa</b>
+        </sub>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<h2 id="contribute">📝 License</h2>
+
+This app was created for personal use. No commercial license.
